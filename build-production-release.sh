@@ -336,4 +336,4 @@ GRUB_CLEAN
 mksquashfs "$ROOTFS" /tmp/iso/live/filesystem.squashfs -comp zstd
 grub-mkrescue -o /build/doodle-linux-2.0.iso /tmp/iso
 sha256sum /build/doodle-linux-2.0.iso > /build/doodle-linux-2.0.iso.sha256
-echo "PRODUCTION RELEASE 100% READY! Saved to ~/doodle-linux-2/doodle-linux-2.0.iso"
+echo "PRODUCTION RELEASE READY! Saved to ~/doodle-linux-2/doodle-linux-2.0.iso"
