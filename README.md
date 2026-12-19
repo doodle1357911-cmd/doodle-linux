@@ -1,4 +1,4 @@
-# Doodle Linux 2.0
+# Doodle Linux
 
 A 64-bit (`x86_64`) Linux distribution built from the ground up on a Debian Bookworm base. It combines a lightweight, frosted-glass XFCE desktop with a direct OEM installer, Vulkan 3D graphics, PipeWire audio, and a built-in container hub for running Arch, Ubuntu, or Linux Mint toolchains side by side.
 
@@ -10,7 +10,7 @@ Built and maintained by **Lakshya Bhushan**.
 
 Most minimal distros strip out hardware firmware, audio routing, and compiler toolchains to keep ISO sizes down, forcing you to spend hours configuring a fresh install before getting any actual work done. Heavyweight distros go the opposite direction—shipping with sluggish software centers, snap daemons, and background clutter.
 
-Doodle Linux 2.0 is my take on a balanced daily driver:
+Doodle Linux is my take on a balanced daily driver:
 - **Zero-clutter first boot:** The live ISO skips live-user login screens and boots directly into a full-screen Calamares setup wizard, then automatically reboots into your newly created account.
 - **Sane hardware defaults:** Mesa Vulkan drivers, `gamemode`, Bluetooth, and PipeWire (`wireplumber`) work immediately without manual config edits.
 - **Multi-distro flexibility:** Instead of locking you into one package manager, `doodle-hub` wraps Distrobox and Flatpak so you can spin up an Arch (`pacman`) or Ubuntu environment whenever you need newer packages.
