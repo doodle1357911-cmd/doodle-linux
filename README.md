@@ -1,39 +1,31 @@
-# Doodle Linux
+# Doodle Linux 2.3
 
-A 64-bit (`x86_64`) Linux distribution built from the ground up on a Debian Bookworm base. It combines a lightweight, frosted-glass XFCE desktop with a direct OEM installer, Vulkan 3D graphics, PipeWire audio, and a built-in container hub for running Arch, Ubuntu, or Linux Mint toolchains side by side.
+A 64-bit (`x86_64`) Linux workstation distribution built on a Debian 12 (Bookworm) core, combining a fast, unbloated upstream XFCE4 desktop with a direct OEM setup wizard, full OpenGL/Vulkan 3D graphics, PipeWire audio, and pre-installed game development, 3D rendering, and software engineering toolchains.
 
 Built and maintained by **Lakshya Bhushan**.
 
 ---
 
-## Why I Built This
+## Overview
 
-Most minimal distros strip out hardware firmware, audio routing, and compiler toolchains to keep ISO sizes down, forcing you to spend hours configuring a fresh install before getting any actual work done. Heavyweight distros go the opposite direction—shipping with sluggish software centers, snap daemons, and background clutter.
+Minimal distributions typically boot into bare environments that require hours of manual package, firmware, and driver configuration before getting real work done, while mainstream distributions ship with heavy background services and telemetry. Doodle Linux 2.3 sits in the middle: a clean, responsive native XFCE4 desktop that boots straight into a graphical setup wizard on first launch and comes ready for software development, 3D modeling, and game creation out of the box.
 
-Doodle Linux is my take on a balanced daily driver:
-- **Zero-clutter first boot:** The live ISO skips live-user login screens and boots directly into a full-screen Calamares setup wizard, then automatically reboots into your newly created account.
-- **Sane hardware defaults:** Mesa Vulkan drivers, `gamemode`, Bluetooth, and PipeWire (`wireplumber`) work immediately without manual config edits.
-- **Multi-distro flexibility:** Instead of locking you into one package manager, `doodle-hub` wraps Distrobox and Flatpak so you can spin up an Arch (`pacman`) or Ubuntu environment whenever you need newer packages.
+### What's Inside
 
----
-
-## What's Inside
-
-- **Base & Kernel:** Debian 12 (Bookworm) `x86_64` with `systemd`, `glibc`, and UEFI + Legacy BIOS GRUB support.
-- **Desktop & Compositor:** XFCE4 paired with Picom (`xrender` backend, rounded corners, translucent panels/terminals), custom dark slate frosted-glass artwork, and a custom Plymouth charging Thunderbolt boot splash.
-- **Audio & 3D Graphics:** PipeWire, WirePlumber, `pipewire-pulse`, Mesa Vulkan/OpenGL drivers, and `gamemode`.
-- **Developer Toolchain:** Python 3, GCC/G++, Node.js, Rust (`rustc` & `cargo`), OpenJDK, Go, Git, Geany IDE, and Python IDLE.
-- **Everyday Apps & Utilities:** Firefox ESR, LibreOffice (Writer, Calc, Impress), Thunar, GParted, Timeshift, and Synaptic.
-- **Doodle Distro & App Hub (`doodle-hub`):** Quick launcher for Arch Linux, Ubuntu 24.04, Linux Mint Cinnamon, Debian Sid, Steam, Lutris, Blender, OBS Studio, and VS Code.
+- **Direct OEM Setup Wizard:** Live boot skips live-user login screens and launches directly into a full-screen Calamares installer with zero pre-made user accounts, handling GPT/ext4 partitioning, UEFI/BIOS GRUB installation, and automatic post-install reboot.
+- **Native XFCE4 Desktop & Custom Shell:** Fast, responsive upstream XFCE4 environment paired with custom Doodle wallpapers, a Plymouth charging Thunderbolt boot splash, and a custom terminal prompt (`⚡ user@doodle ❯`) with a live ASCII Thunderbolt hardware dashboard.
+- **3D Graphics, Game Engines & Audio:** Pre-configured with **Godot Engine**, **Blender 3D**, **GIMP**, **Kdenlive**, **OBS Studio**, **Mesa Vulkan 1.3**, **OpenGL 3.3+**, **MangoHud**, **GameMode**, and low-latency **PipeWire + WirePlumber** audio.
+- **Software Development & Office Suite:** Python 3, GCC/G++, Node.js, Rust (`rustc` & `cargo`), OpenJDK, Go, Git, Geany IDE, Python IDLE, Firefox ESR, and LibreOffice (Writer, Calc, Impress).
+- **Hardware & System Defaults:** Includes `non-free-firmware` Wi-Fi drivers (Intel, Realtek, Atheros), Intel/AMD CPU microcode, `zram` compressed RAM swap, `irqbalance`, `UFW` firewall, Synaptic, GNOME Software (with Flatpak/Flathub), GParted, and Timeshift.
 
 ---
 
 ## Hardware Requirements
 
-- **CPU:** Any 64-bit Intel or AMD processor (`x86_64`)
-- **RAM:** 2 GB minimum (4 GB+ recommended)
-- **Storage:** 15 GB minimum (30 GB+ SSD recommended)
-- **Graphics:** VESA/GOP compatible display (Vulkan 1.2+ GPU recommended for 3D/gaming)
+- **CPU:** 64-bit Intel or AMD processor (`x86_64`)
+- **RAM:** 4 GB minimum (8 GB+ recommended for Blender and 3D game projects)
+- **Storage:** 20 GB minimum (30 GB+ SSD/NVMe recommended)
+- **Graphics:** OpenGL 3.3+ / Vulkan 1.2+ capable GPU (Intel, AMD, or NVIDIA)
 
 ---
 
@@ -41,58 +33,61 @@ Doodle Linux is my take on a balanced daily driver:
 
 ### 1. Download & Verify
 
-Grab `doodle-linux-2.0.iso` and `doodle-linux-2.0.iso.sha256` from the [Releases](../../releases) page and verify the checksum:
+Download `doodle-linux-2.3.iso` and `doodle-linux-2.3.iso.sha256` from the [Releases](../../releases) page and verify the checksum:
 
 ```bash
-sha256sum -c doodle-linux-2.0.iso.sha256
+sha256sum -c doodle-linux-2.3.iso.sha256
 ```
 
-### 2. Flash to a USB Drive
+### 2. Write to USB Drive
 
-Write the ISO to an 8 GB+ USB stick using [BalenaEtcher](https://balena.io "BalenaEtcher"), [Rufus](https://rufus.ie "Rufus"), or `dd`:
+Flash the ISO to an 8 GB or larger USB drive using [BalenaEtcher](https://balena.io "BalenaEtcher"), [Rufus](https://rufus.ie "Rufus"), or `dd`:
 
 ```bash
-sudo dd if=doodle-linux-2.0.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=doodle-linux-2.3.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-*(Double-check `/dev/sdX` with `lsblk` before running `dd` so you don't overwrite the wrong drive.)*
+*(Verify `/dev/sdX` with `lsblk` before running `dd`.)*
 
 ### 3. Boot & Set Up
 
-1. Boot from the USB drive using your motherboard's boot menu (`F12`, `F2`, `Esc`, or `Del`).
-2. Follow the setup wizard to configure your language, timezone, keyboard layout, disk partitions, and user account.
-3. Once installation finishes, the system restarts automatically into your new login screen.
+1. Boot from the USB drive via your firmware boot menu (`F12`, `F2`, `Esc`, or `Del`).
+2. Complete the on-screen Setup Wizard (Language, Timezone, Keyboard, Disk Partitioning, and User Account).
+3. Once installation completes, the machine restarts automatically into your new desktop.
 
 ---
 
-## Testing Locally with QEMU
+## Testing in QEMU
 
-If you want to try the ISO in a VM before flashing it to hardware:
+To test the ISO on `x86_64` or Apple Silicon (`ARM64`) hosts:
 
 ```bash
-qemu-img create -f qcow2 doodle-disk.qcow2 30G
+qemu-img create -f qcow2 doodle-disk-2.3.qcow2 30G
 
 qemu-system-x86_64 \
+    -accel tcg,thread=multi \
+    -cpu Skylake-Client \
     -m 4G \
     -smp 4 \
-    -vga std \
-    -hda doodle-disk.qcow2 \
-    -cdrom doodle-linux-2.0.iso \
+    -device virtio-vga,xres=1440,yres=900 \
+    -display cocoa,zoom-to-fit=on \
+    -drive file=doodle-disk-2.3.qcow2,if=virtio \
+    -cdrom doodle-linux-2.3.iso \
     -boot once=d \
     -nic user,model=virtio-net-pci
 ```
 
 ---
 
-## Building from Source
+## Building
 
-The build pipeline runs inside a privileged Debian Bookworm container (`linux/amd64`):
+The workstation image is built inside a privileged Debian Bookworm (`linux/amd64`) container using `build-doodle-2.3.sh`:
 
 ```bash
 docker run --rm --privileged --platform linux/amd64 \
     -v "\$(pwd)":/build \
     debian:bookworm \
-    bash -c "/build/01-build-base.sh && /build/02-plymouth-theme.sh && /build/03-doodle-hub.sh && /build/04-pack-iso.sh"
+    bash /build/build-doodle-2.3.sh
 ```
 
 ---
